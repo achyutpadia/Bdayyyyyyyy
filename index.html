@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavyaa ❤️ | A Netflix Love Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:black;
+overflow-x:hidden;
+color:white;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#2b0000 0%,black 50%);
+z-index:-2;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle linear infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.1;}
+50%{opacity:1;}
+100%{opacity:0.1;}
+}
+
+/* NETFLIX INTRO */
+
+#intro{
+position:fixed;
+width:100%;
+height:100vh;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999999;
+overflow:hidden;
+}
+
+.netflix-bg{
+position:absolute;
+width:100%;
+height:100%;
+background:radial-gradient(circle,#300000 0%,black 70%);
+animation:bgPulse 3s ease;
+}
+
+@keyframes bgPulse{
+0%{opacity:0;}
+100%{opacity:1;}
+}
+
+.netflix-logo{
+position:relative;
+font-size:18rem;
+font-weight:800;
+color:#E50914;
+text-shadow:
+0 0 20px #ff0000,
+0 0 40px #ff0000,
+0 0 80px #ff0000;
+animation:netflixAnim 3.5s forwards;
+}
+
+@keyframes netflixAnim{
+
+0%{
+transform:scale(0);
+opacity:0;
+filter:blur(30px);
+}
+
+30%{
+transform:scale(1);
+opacity:1;
+filter:blur(0px);
+}
+
+70%{
+transform:scale(1);
+opacity:1;
+}
+
+100%{
+transform:scale(35);
+opacity:0;
+filter:blur(10px);
+}
+
+}
+
+/* MAIN */
+
+#main{
+display:none;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+overflow:hidden;
+}
+
+.glow{
+position:absolute;
+width:500px;
+height:500px;
+background:red;
+filter:blur(180px);
+opacity:0.15;
+border-radius:50%;
+animation:moveGlow 10s infinite alternate;
+}
+
+@keyframes moveGlow{
+0%{transform:translate(-100px,-100px);}
+100%{transform:translate(100px,100px);}
+}
+
+.hero h1{
+font-size:7rem;
+color:#E50914;
+letter-spacing:10px;
+text-shadow:
+0 0 20px red,
+0 0 40px red,
+0 0 80px red;
+animation:float 4s ease-in-out infinite;
+z-index:2;
+}
+
+.hero p{
+font-size:1.5rem;
+margin-top:20px;
+opacity:0.85;
+z-index:2;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0px);}
+}
+
+/* PROFILE */
+
+.profile-box{
+margin-top:40px;
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+justify-content:center;
+z-index:2;
+}
+
+.profile{
+width:220px;
+height:220px;
+background:#111;
+border-radius:25px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-size:5rem;
+cursor:pointer;
+transition:0.5s;
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+position:relative;
+overflow:hidden;
+}
+
+.profile:hover{
+transform:translateY(-15px) scale(1.06);
+rotate:2deg;
+box-shadow:
+0 0 30px rgba(255,0,0,0.4),
+0 0 80px rgba(255,0,0,0.2);
+}
+
+.profile span{
+margin-top:15px;
+font-size:1.2rem;
+}
+
+/* SECTION */
+
+.section{
+padding:120px 8%;
+display:none;
+animation:sectionFade 1s ease;
+}
+
+@keyframes sectionFade{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0px);
+}
+}
+
+.section-title{
+font-size:4rem;
+margin-bottom:50px;
+color:#E50914;
+text-shadow:0 0 20px red;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.photo{
+position:relative;
+overflow:hidden;
+border-radius:20px;
+height:380px;
+background:#111;
+cursor:pointer;
+transition:0.5s;
+box-shadow:
+0 0 20px rgba(255,0,0,0.15);
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.7s;
+}
+
+.photo:hover img{
+transform:scale(1.12);
+filter:brightness(1.1) contrast(1.08);
+}
+
+/* LETTERS */
+
+.letter{
+background:rgba(20,20,20,0.9);
+padding:40px;
+border-radius:25px;
+margin-bottom:30px;
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+}
+
+.letter p{
+font-size:1.2rem;
+line-height:2;
+opacity:0.92;
+}
+
+/* FINAL */
+
+.final{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.final h1{
+font-size:6rem;
+color:#E50914;
+text-shadow:
+0 0 20px red,
+0 0 60px red;
+animation:pulse 2s infinite;
+}
+
+.final p{
+font-size:1.6rem;
+margin-top:25px;
+max-width:900px;
+line-height:2;
+opacity:0.9;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+.back{
+margin-top:60px;
+padding:18px 40px;
+background:#E50914;
+border:none;
+border-radius:40px;
+font-size:1rem;
+color:white;
+cursor:pointer;
+transition:0.4s;
+}
+
+.back:hover{
+transform:scale(1.08);
+box-shadow:0 0 30px red;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:4rem;
+}
+
+.section-title{
+font-size:2.5rem;
+}
+
+.final h1{
+font-size:3rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="introSound" autoplay>
+<source src="https://files.catbox.moe/8f7k0x.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stars" id="stars"></div>
+
+<!-- INTRO -->
+
+<div id="intro">
+
+<div class="netflix-bg"></div>
+
+<div class="netflix-logo">
+N
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div id="main">
+
+<section class="hero">
+
+<div class="glow"></div>
+
+<h1>KAVYAA</h1>
+
+<p>You are my favorite story ❤️</p>
+
+<div class="profile-box">
+
+<div class="profile" onclick="showSection('memories')">
+📸
+<span>Memories</span>
+</div>
+
+<div class="profile" onclick="showSection('letters')">
+💌
+<span>Love Letters</span>
+</div>
+
+<div class="profile" onclick="showSection('birthday')">
+🎂
+<span>Birthday</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section class="section" id="memories">
+
+<h1 class="section-title">Our Memories</h1>
+
+<div class="gallery">
+
+<div class="photo"><img src="https://i.ibb.co/BVgCyJtp/ED4070-E5-C39-A-4097-8-BFF-53-BEABEE36-B8.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/XxKPXPMq/5-A727-AD4-694-B-4346-93-A2-EB09-BB70-FB81.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/mryQGJkx/46-A11-A1-D-6-CB8-4053-B78-C-239-F484-B3-E7-B.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/Z6nswnXn/86611402-A0-B2-4-DD9-9-C32-F3-BAA7-D045-F8.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/DgkKWfsB/29-DA2654-701-A-44-AF-B760-7-D07-E967-F5-C2.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/848QKs9n/D58-F00-E9-0-E4-B-4-B28-B0-EF-648435-E2518-C.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/hxXN6Bpc/FE0-F8-B81-3-D4-E-48-CC-A2-D3-B3-B116-DDC22-A.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/sdmVvCkL/0-A8-F1-DD8-6-B32-4-D9-B-A0-E3-CAF942-F43211.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/mCp6XvTJ/C5-AF4-DF8-184-A-4-D4-C-987-A-59-DAEB55-C15-C.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/RTFfGm81/BD4-C5-E2-A-3-A43-4327-875-D-68226-B1-AE844.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/FbTt8k3N/9-BB3-FF65-BCC7-42-B4-B4-D9-4174606-F22-AA.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/svQk1HWy/0-BE31-CAD-1694-49-FE-8884-803-A354167-AA.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/Zz31Rfht/62-EB236-A-1454-4131-A5-C5-511-C4-C90685-C.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/gM2LHwqt/B9-CDCDC7-9-DD4-4-DAB-AD0-C-43-FFFB12-E04-A.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/3yQPwm8G/49-D702-AF-7-A44-4-F74-84-FF-8-F41-AACF8-AF4.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/RpBbwpdm/F950932-C-B685-4535-955-C-9-DECE7-EFFF23.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/ymp8yHKw/BB7-A6-C01-60-E0-4046-A6-F6-35-F8-E6-CDA49-F.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/j9XD5Jr6/IMG-6553.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/YThX05Tt/IMG-6552.jpg"></div>
+<div class="photo"><img src="https://i.ibb.co/Xfq8gxVr/Full-Size-Render.jpg"></div>
+
+</div>
+
+<center>
+<button class="back" onclick="goHome()">Back Home</button>
+</center>
+
+</section>
+
+<!-- LETTERS -->
+
+<section class="section" id="letters">
+
+<h1 class="section-title">Love Letters</h1>
+
+<div class="letter">
+<p>
+Every moment with you feels cinematic.
+</p>
+</div>
+
+<div class="letter">
+<p>
+You made ordinary days feel magical.
+</p>
+</div>
+
+<div class="letter">
+<p>
+I only want you beside me in every episode.
+</p>
+</div>
+
+<div class="letter">
+<p>
+Happy Birthday Kavyaa ❤️
+</p>
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="section final" id="birthday">
+
+<h1>Happy Birthday Kavyaa ❤️</h1>
+
+<p>
+Thank you for being the most beautiful part of my life.
+You will always remain my favorite person and my forever story.
+</p>
+
+</section>
+
+</div>
+
+<script>
+
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+const sound = document.getElementById("introSound");
+
+window.onload = ()=>{
+
+sound.volume = 1;
+
+sound.play();
+
+setTimeout(()=>{
+
+intro.style.transition = "1.5s";
+intro.style.opacity = "0";
+
+setTimeout(()=>{
+
+intro.style.display = "none";
+
+main.style.display = "block";
+
+main.style.opacity = "0";
+
+setTimeout(()=>{
+main.style.transition = "2s";
+main.style.opacity = "1";
+},100);
+
+},1500);
+
+},3500);
+
+}
+
+const starsContainer=document.getElementById("stars");
+
+for(let i=0;i<250;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("star");
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDuration=
+(Math.random()*5+2)+"s";
+
+star.style.opacity=Math.random();
+
+starsContainer.appendChild(star);
+
+}
+
+function showSection(id){
+
+document.querySelectorAll(".section")
+.forEach(section=>{
+section.style.display="none";
+});
+
+document.getElementById(id).style.display="block";
+
+window.scrollTo({
+top:document.getElementById(id).offsetTop,
+behavior:'smooth'
+});
+
+}
+
+function goHome(){
+
+document.querySelectorAll(".section")
+.forEach(section=>{
+section.style.display="none";
+});
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+</script>
+
+</body>
+</html>
